@@ -8,11 +8,13 @@ import { Plus, Search } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useMandates } from "../hooks/useMandates";
 
-const FILTERS = ["All", "Active", "Generating", "Signed off", "Archived"];
+const STATUS_FILTERS = ["All", "Active", "Generating", "Signed off", "Archived"];
+const STAGE_FILTERS = ["All stages", "Intake", "Documents", "Research", "Consolidate", "Generate", "Editor", "Export"];
 
 export default function Dashboard() {
   const navigate = useNavigate();
   const [activeFilter, setActiveFilter] = useState("All");
+  const [activeStage, setActiveStage] = useState("All stages");
   const [search, setSearch] = useState("");
   const { data: mandates, isLoading } = useMandates();
 
@@ -20,6 +22,11 @@ export default function Dashboard() {
     if (activeFilter !== "All") {
       const filterKey = activeFilter.toLowerCase().replace(" ", "_");
       if (m.status !== filterKey) return false;
+    }
+    if (activeStage !== "All stages") {
+      const stageKey = activeStage.toLowerCase();
+      const lastStep = (m.completed_steps || []).slice(-1)[0] || "intake";
+      if (lastStep !== stageKey) return false;
     }
     if (search && !m.client?.toLowerCase().includes(search.toLowerCase())) return false;
     return true;
@@ -54,8 +61,8 @@ export default function Dashboard() {
               style={{ borderColor: "var(--meap-rule)" }}
             />
           </div>
-          <div className="flex gap-1">
-            {FILTERS.map(f => (
+          <div className="flex gap-1 flex-wrap">
+            {STATUS_FILTERS.map(f => (
               <button
                 key={f}
                 onClick={() => setActiveFilter(f)}
@@ -67,6 +74,26 @@ export default function Dashboard() {
                 }}
               >
                 {f}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 mb-6">
+          <span className="text-xs font-medium" style={{ color: "var(--meap-mute)" }}>Stage:</span>
+          <div className="flex gap-1 flex-wrap">
+            {STAGE_FILTERS.map(s => (
+              <button
+                key={s}
+                onClick={() => setActiveStage(s)}
+                className="px-3 py-1.5 text-sm rounded transition-colors"
+                style={{
+                  backgroundColor: activeStage === s ? "var(--meap-blue)" : "transparent",
+                  color: activeStage === s ? "white" : "var(--meap-mute)",
+                  border: activeStage === s ? "none" : "1px solid var(--meap-rule)",
+                }}
+              >
+                {s}
               </button>
             ))}
           </div>
