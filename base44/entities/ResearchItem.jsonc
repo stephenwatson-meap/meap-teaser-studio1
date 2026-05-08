@@ -1,0 +1,55 @@
+{
+  "name": "ResearchItem",
+  "type": "object",
+  "properties": {
+    "mandate_id": {
+      "type": "string",
+      "description": "ID of the parent Mandate"
+    },
+    "label": {
+      "type": "string",
+      "description": "Research item title/label"
+    },
+    "value": {
+      "type": "string",
+      "description": "The research finding value"
+    },
+    "confidence": {
+      "type": "string",
+      "description": "Confidence level e.g. High, Medium, Low"
+    },
+    "rationale": {
+      "type": "string",
+      "description": "Explanation of the finding"
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of source citations"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "ai"
+      ],
+      "default": "manual",
+      "description": "How this item was created"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "accepted",
+        "pending",
+        "rejected"
+      ],
+      "default": "pending"
+    }
+  },
+  "required": [
+    "mandate_id",
+    "label"
+  ]
+}
