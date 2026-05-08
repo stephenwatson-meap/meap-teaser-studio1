@@ -13,7 +13,8 @@ const severityColors = {
 
 export default function ReviewerPanel({ onApplyFix }) {
   const navigate = useNavigate();
-  const { id } = useParams();
+  const params = useParams();
+  const mandateId = params.id;
   const [findings, setFindings] = useState(SAMPLE_FINDINGS);
   const [scores, setScores] = useState(SECTION_SCORES);
   const [overallScore, setOverallScore] = useState(7.8);
@@ -32,7 +33,7 @@ export default function ReviewerPanel({ onApplyFix }) {
 
   const handleSignOff = () => {
     toast.success("Draft signed off");
-    setTimeout(() => navigate(`/mandate/${id}/export`), 600);
+    setTimeout(() => navigate(`/mandate/${mandateId}/export`), 600);
   };
 
   const appliedFindings = findings.filter(f => f.status === "applied").length;
@@ -67,7 +68,11 @@ export default function ReviewerPanel({ onApplyFix }) {
       </div>
 
       <div className="border-b" style={{ borderColor: "var(--meap-rule)" }}>
-        <button className="w-full flex items-center justify-between px-4 py-2 text-xs font-semibold" style={{ color: "var(--meap-navy)" }} onClick={() => setScoresExpanded(!scoresExpanded)}>
+        <button
+          className="w-full flex items-center justify-between px-4 py-2 text-xs font-semibold"
+          style={{ color: "var(--meap-navy)" }}
+          onClick={() => setScoresExpanded(!scoresExpanded)}
+        >
           Section Scores
           {scoresExpanded ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
         </button>
