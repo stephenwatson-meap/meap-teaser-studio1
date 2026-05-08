@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { addMandate } from "../lib/data/sampleMandates";
+import { useCreateMandate } from "../hooks/useMandates";
+import { useAuth } from "@/lib/AuthContext";
 
 const STEPS = ["Client Details", "Financials", "Investor Lens", "Confirm"];
 
@@ -19,30 +20,31 @@ const LENSES = [
 
 export default function NewMandate() {
   const navigate = useNavigate();
+  const { user } = useAuth();
+  const createMandate = useCreateMandate();
   const [step, setStep] = useState(0);
   const [form, setForm] = useState({
-    client: "", sector: "", geography: "UAE", stage: "Mature", ask: "", lenses: [],
+    client: "", sector: "", geography: "UAE", stage: "Mature", ask: "", currency: "USD", lenses: [],
   });
 
-  const handleCreate = () => {
-    const newId = form.client.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "");
-    addMandate({
-      id: newId,
+  const handleCreate = async () => {
+    const mandate = await createMandate.mutateAsync({
       client: form.client || "New Client Co.",
       sector: form.sector || "Technology",
       geography: form.geography,
       stage: form.stage,
       lenses: form.lenses.length ? form.lenses : ["PrivateEquity"],
       ask: form.ask || "$10m",
+      currency: form.currency,
       status: "active",
       progress: 0,
-      lastActivity: "just now",
-      leadPartner: "Stephen Watson",
-      completedSteps: [],
-      draftGenerated: false,
-      signedOff: false,
+      lead_partner: user?.full_name || "Partner",
+      completed_steps: [],
+      draft_generated: false,
+      signed_off: false,
+      last_activity: new Date().toISOString(),
     });
-    navigate(`/mandate/${newId}/intake`);
+    navigate(`/mandate/${mandate.id}/intake`);
   };
 
   return (
@@ -53,7 +55,6 @@ export default function NewMandate() {
           <h2 className="text-xl font-semibold mb-1" style={{ color: "var(--meap-navy)" }}>New Mandate</h2>
           <p className="text-xs mb-6" style={{ color: "var(--meap-mute)" }}>Step {step + 1} of {STEPS.length}: {STEPS[step]}</p>
 
-          {/* Progress */}
           <div className="flex gap-1 mb-6">
             {STEPS.map((_, i) => (
               <div key={i} className="h-1 flex-1 rounded-full" style={{ backgroundColor: i <= step ? "var(--meap-navy)" : "var(--meap-rule)" }} />
@@ -82,7 +83,10 @@ export default function NewMandate() {
           {step === 1 && (
             <div className="space-y-4">
               <div><Label className="text-[13px] font-medium mb-1.5 block">Currency</Label>
-                <Select defaultValue="USD"><SelectTrigger className="bg-white rounded-md" style={{ borderColor: "var(--meap-rule)" }}><SelectValue /></SelectTrigger><SelectContent><SelectItem value="USD">USD</SelectItem><SelectItem value="AED">AED</SelectItem><SelectItem value="EUR">EUR</SelectItem></SelectContent></Select>
+                <Select value={form.currency} onValueChange={v => setForm({ ...form, currency: v })}>
+                  <SelectTrigger className="bg-white rounded-md" style={{ borderColor: "var(--meap-rule)" }}><SelectValue /></SelectTrigger>
+                  <SelectContent><SelectItem value="USD">USD</SelectItem><SelectItem value="AED">AED</SelectItem><SelectItem value="EUR">EUR</SelectItem></SelectContent>
+                </Select>
               </div>
               <div><Label className="text-[13px] font-medium mb-1.5 block">The Ask</Label><Input value={form.ask} onChange={e => setForm({ ...form, ask: e.target.value })} placeholder="$25m" className="bg-white rounded-md" style={{ borderColor: "var(--meap-rule)" }} /></div>
             </div>
@@ -110,6 +114,7 @@ export default function NewMandate() {
               <p><span className="font-medium">Client:</span> {form.client || "—"}</p>
               <p><span className="font-medium">Sector:</span> {form.sector || "—"}</p>
               <p><span className="font-medium">Geography:</span> {form.geography}</p>
+              <p><span className="font-medium">Currency:</span> {form.currency}</p>
               <p><span className="font-medium">The Ask:</span> {form.ask || "—"}</p>
               <p><span className="font-medium">Lenses:</span> {form.lenses.join(", ") || "—"}</p>
             </div>
@@ -120,7 +125,9 @@ export default function NewMandate() {
             {step < STEPS.length - 1 ? (
               <Button className="rounded text-white" style={{ backgroundColor: "var(--meap-navy)" }} onClick={() => setStep(step + 1)}>Next</Button>
             ) : (
-              <Button className="rounded text-white" style={{ backgroundColor: "var(--meap-navy)" }} onClick={handleCreate}>Create Mandate</Button>
+              <Button className="rounded text-white" style={{ backgroundColor: "var(--meap-navy)" }} onClick={handleCreate} disabled={createMandate.isPending}>
+                {createMandate.isPending ? "Creating…" : "Create Mandate"}
+              </Button>
             )}
           </div>
         </div>

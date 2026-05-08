@@ -2,11 +2,19 @@ import React from "react";
 import { Outlet, useParams } from "react-router-dom";
 import TopBar from "../../components/TopBar";
 import MandateRail from "../../components/MandateRail";
-import { getMandate } from "../../lib/data/sampleMandates";
+import { useMandate } from "../../hooks/useMandates";
 
 export default function MandateLayout() {
   const { id } = useParams();
-  const mandate = getMandate(id);
+  const { data: mandate, isLoading } = useMandate(id);
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: "var(--meap-paper)" }}>
+        <div className="w-6 h-6 border-2 rounded-full animate-spin" style={{ borderColor: "var(--meap-rule)", borderTopColor: "var(--meap-navy)" }} />
+      </div>
+    );
+  }
 
   if (!mandate) {
     return (
@@ -19,7 +27,7 @@ export default function MandateLayout() {
     );
   }
 
-  const lensChips = mandate.lenses.map(l => l === "PrivateEquity" ? "PE" : l === "VentureCapital" ? "VC" : l);
+  const lensChips = (mandate.lenses || []).map(l => l === "PrivateEquity" ? "PE" : l === "VentureCapital" ? "VC" : l);
   const headerStr = `${mandate.client}  ·  ${mandate.sector}  ·  The Ask: ${mandate.ask}`;
 
   return (
@@ -34,7 +42,7 @@ export default function MandateLayout() {
               </span>
             ))}
             <span className="text-xs font-tabular" style={{ color: "var(--meap-mute)" }}>
-              {mandate.progress}% complete
+              {mandate.progress || 0}% complete
             </span>
           </div>
         }

@@ -1,26 +1,26 @@
 import React, { useState } from "react";
 import TopBar from "../components/TopBar";
 import MandateCard from "../components/MandateCard";
-import { getMandates } from "../lib/data/sampleMandates";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Plus, Search } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { useMandates } from "../hooks/useMandates";
 
 const FILTERS = ["All", "Active", "Generating", "Signed off", "Archived"];
 
 export default function Dashboard() {
   const navigate = useNavigate();
-  const [activeFilter, setActiveFilter] = useState("Active");
+  const [activeFilter, setActiveFilter] = useState("All");
   const [search, setSearch] = useState("");
-  const mandates = getMandates();
+  const { data: mandates, isLoading } = useMandates();
 
-  const filtered = mandates.filter(m => {
+  const filtered = (mandates || []).filter(m => {
     if (activeFilter !== "All") {
       const filterKey = activeFilter.toLowerCase().replace(" ", "_");
-      if (m.status !== filterKey && activeFilter !== "All") return false;
+      if (m.status !== filterKey) return false;
     }
-    if (search && !m.client.toLowerCase().includes(search.toLowerCase())) return false;
+    if (search && !m.client?.toLowerCase().includes(search.toLowerCase())) return false;
     return true;
   });
 
@@ -71,11 +71,22 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filtered.map(m => (
-            <MandateCard key={m.id} mandate={m} />
-          ))}
-        </div>
+        {isLoading ? (
+          <div className="flex items-center justify-center h-48">
+            <div className="w-6 h-6 border-2 rounded-full animate-spin" style={{ borderColor: "var(--meap-rule)", borderTopColor: "var(--meap-navy)" }} />
+          </div>
+        ) : filtered.length === 0 ? (
+          <div className="flex flex-col items-center justify-center h-48 text-center">
+            <p className="text-sm mb-1" style={{ color: "var(--meap-ink)" }}>No mandates found.</p>
+            <p className="text-xs" style={{ color: "var(--meap-mute)" }}>Create your first mandate to get started.</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {filtered.map(m => (
+              <MandateCard key={m.id} mandate={m} />
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

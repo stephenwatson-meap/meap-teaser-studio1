@@ -1,0 +1,57 @@
+{
+  "name": "MandateDocument",
+  "type": "object",
+  "properties": {
+    "mandate_id": {
+      "type": "string",
+      "description": "ID of the parent Mandate"
+    },
+    "name": {
+      "type": "string",
+      "description": "Original filename"
+    },
+    "file_url": {
+      "type": "string",
+      "description": "URL of uploaded file"
+    },
+    "file_type": {
+      "type": "string",
+      "enum": [
+        "pdf",
+        "xlsx",
+        "docx",
+        "csv"
+      ],
+      "description": "File type"
+    },
+    "size_kb": {
+      "type": "number"
+    },
+    "extracted_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of extracted data points"
+    },
+    "extracted_items": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Array of extracted data point objects"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "uploading",
+        "extracting",
+        "done",
+        "error"
+      ],
+      "default": "uploading"
+    }
+  },
+  "required": [
+    "mandate_id",
+    "name"
+  ]
+}

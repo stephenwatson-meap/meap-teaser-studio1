@@ -1,0 +1,85 @@
+{
+  "name": "Mandate",
+  "type": "object",
+  "properties": {
+    "client": {
+      "type": "string",
+      "description": "Client company name"
+    },
+    "sector": {
+      "type": "string",
+      "description": "Industry sector"
+    },
+    "geography": {
+      "type": "string",
+      "enum": [
+        "UAE",
+        "KSA",
+        "GCC",
+        "Global"
+      ],
+      "default": "UAE"
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "Growth",
+        "Mature",
+        "Turnaround"
+      ],
+      "default": "Mature"
+    },
+    "lenses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Investor lenses e.g. PrivateEquity, VentureCapital"
+    },
+    "ask": {
+      "type": "string",
+      "description": "The funding ask e.g. $25m"
+    },
+    "currency": {
+      "type": "string",
+      "default": "USD"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "generating",
+        "signed_off",
+        "archived"
+      ],
+      "default": "active"
+    },
+    "progress": {
+      "type": "number",
+      "default": 0
+    },
+    "lead_partner": {
+      "type": "string"
+    },
+    "completed_steps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "draft_generated": {
+      "type": "boolean",
+      "default": false
+    },
+    "signed_off": {
+      "type": "boolean",
+      "default": false
+    },
+    "last_activity": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "client"
+  ]
+}
