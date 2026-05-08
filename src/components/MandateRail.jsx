@@ -1,6 +1,6 @@
 import React from "react";
 import { useNavigate, useLocation, useParams } from "react-router-dom";
-import { FileText, Paperclip, Search, LayoutGrid, Sparkles, Edit3, Download, Clock, Check } from "lucide-react";
+import { FileText, Paperclip, Search, LayoutGrid, Sparkles, Edit3, Download, Clock, Check, LayoutDashboard } from "lucide-react";
 
 const NAV_ITEMS = [
   { key: "intake", label: "Intake", icon: FileText, path: "intake" },
@@ -25,6 +25,15 @@ export default function MandateRail({ mandate }) {
 
   return (
     <nav className="w-60 shrink-0 border-r bg-white flex flex-col py-4 no-print" style={{ borderColor: "var(--meap-rule)" }}>
+      <button
+        onClick={() => navigate("/dashboard")}
+        className="flex items-center gap-3 px-4 py-2.5 mx-2 rounded text-left text-sm transition-colors mb-1"
+        style={{ color: "var(--meap-mute)" }}
+      >
+        <LayoutDashboard className="w-4 h-4" />
+        <span>Dashboard</span>
+      </button>
+      <div className="mx-4 mb-2 border-t" style={{ borderColor: "var(--meap-rule)" }} />
       {NAV_ITEMS.map(item => {
         if (item.key === "divider") {
           return <div key="divider" className="my-2 mx-4 border-t" style={{ borderColor: "var(--meap-rule)" }} />;
