@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import TopBar from "../components/TopBar";
 import MandateCard from "../components/MandateCard";
+import DashboardSummary from "../components/dashboard/DashboardSummary";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Plus, Search } from "lucide-react";
@@ -70,6 +71,8 @@ export default function Dashboard() {
             ))}
           </div>
         </div>
+
+        {!isLoading && <DashboardSummary mandates={mandates || []} />}
 
         {isLoading ? (
           <div className="flex items-center justify-center h-48">
