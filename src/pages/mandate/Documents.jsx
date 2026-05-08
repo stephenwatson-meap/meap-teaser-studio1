@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { useOutletContext } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Upload, FileText, FileSpreadsheet, Check, X } from "lucide-react";
-import DocumentChecklist from "../../components/DocumentChecklist";
+import { Upload, FileText, FileSpreadsheet, Check } from "lucide-react";
+import DocumentChecklist from "../../components/documents/DocumentChecklist";
 import {
   Dialog,
   DialogContent,
@@ -48,20 +48,21 @@ export default function Documents() {
   };
 
   return (
-    <div className="p-8 max-w-4xl space-y-8">
-      <div>
-        <h2 className="text-[22px] font-semibold mb-1" style={{ color: "var(--meap-navy)" }}>Documents</h2>
-        <p className="text-sm" style={{ color: "var(--meap-mute)" }}>Upload source materials. We'll extract data automatically.</p>
-      </div>
+    <div className="p-8 max-w-4xl">
+      <h2 className="text-[22px] font-semibold mb-1" style={{ color: "var(--meap-navy)" }}>Documents</h2>
+      <p className="text-sm mb-6" style={{ color: "var(--meap-mute)" }}>Upload source materials. We'll extract data automatically.</p>
 
-      <DocumentChecklist />
+      {/* Checklist */}
+      <div className="mb-8">
+        <DocumentChecklist />
+      </div>
 
       {/* Drop zone */}
       <div
         onDragOver={e => e.preventDefault()}
         onDrop={handleDrop}
         onClick={simulateUpload}
-        className="border-2 border-dashed rounded-lg p-12 text-center cursor-pointer transition-colors hover:border-meap-navy/40"
+        className="border-2 border-dashed rounded-lg p-12 text-center cursor-pointer transition-colors hover:border-meap-navy/40 mb-8"
         style={{ borderColor: "var(--meap-navy)", backgroundColor: "var(--meap-paper)" }}
       >
         {uploading ? (
@@ -82,7 +83,9 @@ export default function Documents() {
         {EXISTING_DOCS.map((doc, i) => (
           <div key={i} className="flex items-center justify-between bg-white border rounded-lg px-4 py-3" style={{ borderColor: "var(--meap-rule)" }}>
             <div className="flex items-center gap-3">
-              {doc.icon === "pdf" ? <FileText className="w-5 h-5" style={{ color: "var(--meap-red)" }} /> : <FileSpreadsheet className="w-5 h-5" style={{ color: "var(--meap-green)" }} />}
+              {doc.icon === "pdf"
+                ? <FileText className="w-5 h-5" style={{ color: "var(--meap-red)" }} />
+                : <FileSpreadsheet className="w-5 h-5" style={{ color: "var(--meap-green)" }} />}
               <div>
                 <p className="text-sm font-medium" style={{ color: "var(--meap-ink)" }}>{doc.name}</p>
                 <p className="text-xs" style={{ color: "var(--meap-mute)" }}>{doc.pages} {doc.icon === "pdf" ? "pages" : "sheets"} · {doc.uploaded}</p>
