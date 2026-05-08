@@ -4,6 +4,10 @@ module.exports = {
     content: ["./index.html", "./src/**/*.{ts,tsx,js,jsx}"],
   theme: {
   	extend: {
+  		fontFamily: {
+  			inter: ['var(--font-inter)'],
+  			serif: ['var(--font-serif)'],
+  		},
   		borderRadius: {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',
@@ -59,29 +63,39 @@ module.exports = {
   				'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
   				border: 'hsl(var(--sidebar-border))',
   				ring: 'hsl(var(--sidebar-ring))'
+  			},
+  			meap: {
+  				navy: 'var(--meap-navy)',
+  				blue: 'var(--meap-blue)',
+  				teal: 'var(--meap-teal)',
+  				shade: 'var(--meap-shade)',
+  				paper: 'var(--meap-paper)',
+  				ink: 'var(--meap-ink)',
+  				mute: 'var(--meap-mute)',
+  				rule: 'var(--meap-rule)',
+  				amber: 'var(--meap-amber)',
+  				red: 'var(--meap-red)',
+  				green: 'var(--meap-green)',
   			}
   		},
   		keyframes: {
   			'accordion-down': {
-  				from: {
-  					height: '0'
-  				},
-  				to: {
-  					height: 'var(--radix-accordion-content-height)'
-  				}
+  				from: { height: '0' },
+  				to: { height: 'var(--radix-accordion-content-height)' }
   			},
   			'accordion-up': {
-  				from: {
-  					height: 'var(--radix-accordion-content-height)'
-  				},
-  				to: {
-  					height: '0'
-  				}
+  				from: { height: 'var(--radix-accordion-content-height)' },
+  				to: { height: '0' }
+  			},
+  			'pulse-blue': {
+  				'0%, 100%': { opacity: '1' },
+  				'50%': { opacity: '0.4' }
   			}
   		},
   		animation: {
   			'accordion-down': 'accordion-down 0.2s ease-out',
-  			'accordion-up': 'accordion-up 0.2s ease-out'
+  			'accordion-up': 'accordion-up 0.2s ease-out',
+  			'pulse-blue': 'pulse-blue 1.5s ease-in-out infinite'
   		}
   	}
   },
