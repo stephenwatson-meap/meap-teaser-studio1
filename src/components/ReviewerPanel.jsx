@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { SAMPLE_FINDINGS, SECTION_SCORES } from "../lib/data/sampleFindings"; 
+import { SAMPLE_FINDINGS, SECTION_SCORES } from "../lib/data/sampleFindings";
 import { Button } from "@/components/ui/button";
 import { Check, ChevronDown, ChevronUp } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -35,7 +35,6 @@ export default function ReviewerPanel({ onApplyFix }) {
     setTimeout(() => navigate(`/mandate/${id}/export`), 600);
   };
 
-  const openFindings = findings.filter(f => f.status === "open").length;
   const appliedFindings = findings.filter(f => f.status === "applied").length;
 
   return (
@@ -43,7 +42,6 @@ export default function ReviewerPanel({ onApplyFix }) {
       <div className="p-4 border-b" style={{ borderColor: "var(--meap-rule)" }}>
         <h3 className="text-base font-semibold mb-3" style={{ color: "var(--meap-navy)" }}>Quality Review</h3>
 
-        {/* Score gauge */}
         <div className="flex items-center justify-center mb-3">
           <svg width="80" height="80" viewBox="0 0 80 80">
             <circle cx="40" cy="40" r="34" fill="none" stroke="var(--meap-rule)" strokeWidth="6" />
@@ -51,7 +49,7 @@ export default function ReviewerPanel({ onApplyFix }) {
               strokeDasharray={`${(overallScore / 10) * 213.6} 213.6`}
               strokeLinecap="round"
               transform="rotate(-90 40 40)" />
-            <text x="40" y="43" textAnchor="middle" className="font-bold font-tabular" style={{ fontSize: "16px", fill: "var(--meap-navy)" }}>
+            <text x="40" y="43" textAnchor="middle" style={{ fontSize: "16px", fill: "var(--meap-navy)", fontWeight: "bold" }}>
               {overallScore.toFixed(1)}
             </text>
             <text x="40" y="55" textAnchor="middle" style={{ fontSize: "9px", fill: "var(--meap-mute)" }}>/ 10</text>
@@ -68,7 +66,6 @@ export default function ReviewerPanel({ onApplyFix }) {
         </p>
       </div>
 
-      {/* Section scores */}
       <div className="border-b" style={{ borderColor: "var(--meap-rule)" }}>
         <button className="w-full flex items-center justify-between px-4 py-2 text-xs font-semibold" style={{ color: "var(--meap-navy)" }} onClick={() => setScoresExpanded(!scoresExpanded)}>
           Section Scores
@@ -80,7 +77,7 @@ export default function ReviewerPanel({ onApplyFix }) {
               <div key={i} className="flex items-center justify-between text-xs">
                 <span>{s.section}</span>
                 <div className="flex items-center gap-1.5">
-                  <span className="font-tabular font-medium">{s.score}</span>
+                  <span className="font-medium">{s.score}</span>
                   <span className="w-2 h-2 rounded-full" style={{ backgroundColor: s.color === "green" ? "var(--meap-green)" : "var(--meap-amber)" }} />
                 </div>
               </div>
@@ -89,7 +86,6 @@ export default function ReviewerPanel({ onApplyFix }) {
         )}
       </div>
 
-      {/* Findings */}
       <div className="flex-1 overflow-y-auto p-4 space-y-4">
         {findings.map(f => (
           <div key={f.id} className="border rounded-lg p-3" style={{ borderColor: "var(--meap-rule)", opacity: f.status !== "open" ? 0.6 : 1 }}>
@@ -121,7 +117,6 @@ export default function ReviewerPanel({ onApplyFix }) {
         ))}
       </div>
 
-      {/* Bottom actions */}
       <div className="border-t p-4 space-y-2" style={{ borderColor: "var(--meap-rule)" }}>
         <Button variant="ghost" className="w-full text-xs" style={{ color: "var(--meap-blue)" }}>Re-run reviewer</Button>
         <Button className="w-full text-white rounded" style={{ backgroundColor: "var(--meap-navy)" }} onClick={handleSignOff}>Sign off draft</Button>
