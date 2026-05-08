@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useOutletContext } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Upload, FileText, FileSpreadsheet, Check, X } from "lucide-react";
+import DocumentChecklist from "../../components/DocumentChecklist";
 import {
   Dialog,
   DialogContent,
@@ -47,16 +48,20 @@ export default function Documents() {
   };
 
   return (
-    <div className="p-8 max-w-4xl">
-      <h2 className="text-[22px] font-semibold mb-1" style={{ color: "var(--meap-navy)" }}>Documents</h2>
-      <p className="text-sm mb-6" style={{ color: "var(--meap-mute)" }}>Upload source materials. We'll extract data automatically.</p>
+    <div className="p-8 max-w-4xl space-y-8">
+      <div>
+        <h2 className="text-[22px] font-semibold mb-1" style={{ color: "var(--meap-navy)" }}>Documents</h2>
+        <p className="text-sm" style={{ color: "var(--meap-mute)" }}>Upload source materials. We'll extract data automatically.</p>
+      </div>
+
+      <DocumentChecklist />
 
       {/* Drop zone */}
       <div
         onDragOver={e => e.preventDefault()}
         onDrop={handleDrop}
         onClick={simulateUpload}
-        className="border-2 border-dashed rounded-lg p-12 text-center cursor-pointer transition-colors hover:border-meap-navy/40 mb-8"
+        className="border-2 border-dashed rounded-lg p-12 text-center cursor-pointer transition-colors hover:border-meap-navy/40"
         style={{ borderColor: "var(--meap-navy)", backgroundColor: "var(--meap-paper)" }}
       >
         {uploading ? (
